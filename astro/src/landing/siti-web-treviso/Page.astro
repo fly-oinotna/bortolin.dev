@@ -1,0 +1,321 @@
+---
+// LANDING · Siti web, provincia di Treviso (focus Oderzo) — /landing/siti-web-treviso/
+// Google Ads (Search). Static copy written here; shared data from Keystatic: contacts and form texts (Impostazioni),
+// the build demo and the FAQ (Siti web page), the offer (Offerte → nuovo-sito-3-mesi-seo), Google reviews.
+// On/off: Impostazioni → Landing → "Siti web Treviso".
+import Layout from '../Layout.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Gauge from '../../components/ui/Gauge.astro';
+import Stars from '../../components/ui/Stars.astro';
+import BuildDemo from '../../components/ui/BuildDemo.astro';
+import OfferBand from '../../components/sections/OfferBand.astro';
+import Reviews from '../../components/sections/Reviews.astro';
+import Faq from '../../components/sections/Faq.astro';
+import { read, readGlobals, readOffer, offerIsActive } from '../../lib/content';
+import { rich } from '../../lib/rich';
+import type { IconName } from '../../lib/icons';
+
+const g = await readGlobals('it');
+const sw = await read('sitiWeb', 'it');
+const s = g.settings;
+const c = s.contact;
+const offerData = await readOffer('nuovo-sito-3-mesi-seo', 'it');
+const offer = offerIsActive(offerData) ? offerData : null;
+// FAQ of the "Siti web" page, the ones that matter most before asking for a quote
+const FAQ_KEEP = ['Quanto costa un sito web?', 'Quanto tempo serve per realizzarlo?', 'Potrò aggiornare il sito da solo?', 'Ho già un sito: perderò le posizioni su Google?', 'Il sito sarà davvero mio?'];
+const faq = sw.faq.items.filter((it) => FAQ_KEEP.includes(it.question));
+
+const CTA = 'Richiedi un preventivo gratuito';
+const MARQUEE = ['Su misura, niente template', 'Velocità 100/100', 'Trovato su Google', 'Pronto per ChatGPT e Gemini', 'Testi inclusi', 'Prezzo fisso', 'Il sito è tuo'];
+const INCLUDED: { icon: IconName; title: string; text: string; big?: boolean }[] = [
+  { icon: 'search', title: 'Analisi e obiettivi', text: 'Studio la tua attività, i concorrenti e cosa cercano i tuoi clienti su Google prima di disegnare una sola pagina.', big: true },
+  { icon: 'font', title: 'Testi che vendono', text: 'Li scrivo io, con le parole dei tuoi clienti. Tu approvi.', big: true },
+  { icon: 'route', title: 'Struttura chiara', text: 'Chi arriva trova subito quello che cerca.' },
+  { icon: 'monitor', title: 'Design su misura', text: 'Perfetto su smartphone, tablet e computer.' },
+  { icon: 'bolt', title: 'Velocità record', text: 'Verificata con Google Lighthouse.' },
+  { icon: 'sparkles', title: 'SEO e AI', text: 'Pronto per Google, ChatGPT e Gemini.' },
+  { icon: 'shield', title: 'Sicuro e tuo', text: 'Dominio, codice e account intestati a te.' },
+  { icon: 'graduation', title: 'Formazione', text: 'Ti insegno ad aggiornarlo in autonomia.' },
+];
+const STEPS = [
+  { title: 'Chiamata conoscitiva', text: '25 minuti, gratis e senza impegno: mi racconti la tua attività e cosa vuoi ottenere.' },
+  { title: 'Preventivo a prezzo fisso', text: 'Una proposta chiara con fasi, date e costo finale. Niente sorprese a metà strada.' },
+  { title: 'Progetto e sviluppo', text: 'Struttura, testi e design: approvi ogni passaggio prima di andare avanti.' },
+  { title: 'Online, e non finisce lì', text: 'Pubblico il sito, ti insegno a gestirlo e controllo che porti richieste.' },
+];
+// stylised map of the province (approximate positions), Oderzo at the centre of the lines
+const ODERZO = { x: 284, y: 172 };
+const TOWNS: { name: string; x: number; y: number; at: 'r' | 'l' | 't' | 'b' | 'bs' }[] = [
+  { name: 'Treviso', x: 174, y: 244, at: 'l' }, { name: 'Conegliano', x: 197, y: 104, at: 'r' }, { name: 'Vittorio Veneto', x: 197, y: 40, at: 'r' },
+  { name: 'Motta di Livenza', x: 337, y: 172, at: 'b' }, { name: 'Castelfranco Veneto', x: 34, y: 240, at: 'bs' }, { name: 'Montebelluna', x: 86, y: 174, at: 't' },
+  { name: 'Mogliano Veneto', x: 172, y: 310, at: 'r' }, { name: 'Pieve di Soligo', x: 143, y: 97, at: 't' }, { name: 'Valdobbiadene', x: 65, y: 95, at: 'b' },
+];
+/** label position next to its dot */
+const lab = (t: (typeof TOWNS)[number]) => ({
+  x: t.at === 'r' ? t.x + 9 : t.at === 'l' ? t.x - 9 : t.at === 'bs' ? t.x - 8 : t.x,
+  y: t.at === 't' ? t.y - 11 : t.at === 'b' || t.at === 'bs' ? t.y + 20 : t.y + 4,
+  anchor: t.at === 'r' || t.at === 'bs' ? 'start' : t.at === 'l' ? 'end' : 'middle',
+});
+const r = g.rating;
+const input = 'block w-full rounded-2xl border border-gray-300 bg-white px-4 py-3.5 text-black transition-colors focus:border-black';
+const lbl = 'block pb-1.5 text-sm font-medium text-gray-700';
+---
+<Layout g={g} slug="siti-web-treviso" formLabel="Preventivo"
+  title="Siti web a Oderzo e Treviso che portano clienti | bortolin.dev"
+  description="Realizzazione siti web su misura a Oderzo e in provincia di Treviso: veloci, trovati su Google e pronti per l’AI. Testi inclusi, prezzo fisso. Preventivo gratuito.">
+
+  <!-- ================================================= HERO -->
+  <section class="bd-l-hero relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
+    <div aria-hidden="true" class="bd-l-grid absolute inset-0"></div>
+    <div aria-hidden="true" class="bd-l-glow absolute -top-40 -right-40 h-[38rem] w-[38rem] rounded-full"></div>
+    <div class="container relative grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+      <div>
+        <p class="bd-l-in inline-flex items-center gap-2 rounded-full bg-black py-1.5 pr-4 pl-1.5 text-xs font-bold text-white uppercase sm:text-sm">
+          <span class="bd-l-ping relative grid h-6 w-6 place-items-center rounded-full bg-bd-green text-black"><Icon name="pin" size={14} stroke={2.5} /></span>
+          Oderzo · Provincia di Treviso
+        </p>
+        <h1 class="mt-6 text-[2.6rem] leading-[1.02] font-extrabold tracking-tight sm:text-6xl lg:text-[4.6rem]">
+          Siti web che <span class="bd-l-hl">portano clienti</span>
+          <span class="mt-3 block text-2xl leading-tight font-bold tracking-normal text-gray-700 sm:text-3xl lg:text-[2rem]">a Oderzo e in tutta la provincia di Treviso</span>
+        </h1>
+        <p class="bd-l-in mt-6 max-w-xl text-lg text-gray-700 md:text-xl" style="--i:1">
+          Progetto, scrivo e sviluppo il tuo sito su misura: <strong class="text-black">velocissimo, trovato su Google e pronto per l’intelligenza artificiale</strong>. Un unico referente, dalla prima idea al sito online.
+        </p>
+        <div class="bd-l-in mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center" style="--i:2">
+          <a href="#contatti" class="bd-l-cta inline-flex items-center justify-center gap-2 rounded-full bg-black px-7 py-4 text-lg font-bold text-white">{CTA} <Icon name="arrow" size={22} /></a>
+          <span class="flex gap-3">
+            <a href={`tel:${s.contacts.phoneHref}`} data-bd-conv="phone" class="flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-black px-5 py-3.5 font-bold text-black transition-colors hover:bg-bd-green"><Icon name="phone" size={20} />Chiama</a>
+            <a href={s.contacts.whatsapp} target="_blank" rel="noopener" data-bd-conv="whatsapp" class="flex flex-1 items-center justify-center gap-2 rounded-full border-2 border-black px-5 py-3.5 font-bold text-black transition-colors hover:bg-bd-green"><Icon name="whatsapp" size={20} viewBox="-1.5 -1.5 27 27" />WhatsApp</a>
+          </span>
+        </div>
+        <ul class="bd-l-in mt-8 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-black" style="--i:3">
+          {r && <li class="flex items-center gap-2"><Stars count={r.stars} size={18} class="text-amber-500" /><span>{r.value} su Google</span><span class="sr-only">{s.a11y.stars.replace('{n}', String(r.value))}</span></li>}
+          <li class="flex items-center gap-2"><span class="grid h-6 w-6 place-items-center rounded-full bg-bd-green"><Icon name="bolt" size={14} /></span>100/100 Lighthouse</li>
+          <li class="flex items-center gap-2"><span class="grid h-6 w-6 place-items-center rounded-full bg-bd-green"><Icon name="clock" size={14} /></span>Risposta entro 1 giorno lavorativo</li>
+        </ul>
+      </div>
+      <BuildDemo demo={sw.hero} showBadge={false} />
+    </div>
+  </section>
+
+  <!-- ================================================= MARQUEE -->
+  <section class="bd-l-marquee overflow-hidden bg-black py-5 text-lg font-bold text-white md:text-2xl" aria-label="In breve">
+    <div class="bd-l-track flex w-max gap-8">
+      {[0, 1].map((k) => (
+        <ul class="flex shrink-0 items-center gap-8" aria-hidden={k === 1 ? 'true' : undefined}>
+          {MARQUEE.map((m) => <li class="flex items-center gap-8 whitespace-nowrap">{m}<span class="text-bd-green" aria-hidden="true">✦</span></li>)}
+        </ul>
+      ))}
+    </div>
+  </section>
+
+  <!-- ================================================= PRIMA / DOPO -->
+  <section class="py-16 md:py-28">
+    <div class="container">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow justify-center">Il problema</p>
+        <h2 class="text-4xl md:text-5xl">Un sito bello non basta.<br><span class="bd-l-hl bd-l-hl-static">Deve farti lavorare.</span></h2>
+        <p class="text-lg">La maggior parte dei siti delle piccole imprese è lenta, invisibile su Google e non spiega a chi la visita cosa fare. Il risultato? Zero richieste.</p>
+      </div>
+      <div class="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-2" data-gauge-group>
+        <div class="rounded-3xl bg-gray-100 p-7 md:p-10">
+          <div class="flex items-center justify-between gap-4">
+            <p class="text-sm font-bold tracking-wide text-gray-600 uppercase">Il sito di oggi</p>
+            <Gauge value={38} class="h-16 w-16" />
+          </div>
+          <ul class="mt-8 space-y-4 text-lg text-black">
+            {['Lento da aprire, soprattutto da smartphone', 'Su Google compare dopo i concorrenti', 'Chi lo visita non sa cosa fare: nessuna richiesta'].map((t) => (
+              <li class="flex gap-3"><span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-red-100 text-red-700"><Icon name="x" size={16} stroke={3} /></span>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <div class="relative overflow-hidden rounded-3xl bg-black p-7 text-white md:p-10">
+          <div aria-hidden="true" class="pointer-events-none absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-bd-green/25 blur-3xl"></div>
+          <div class="relative flex flex-wrap items-center justify-between gap-4">
+            <p class="text-sm font-bold tracking-wide text-bd-green uppercase">Il tuo nuovo sito</p>
+            <ul class="flex gap-2" aria-label={s.a11y.scores}>
+              {['Prestazioni', 'Accessibilità', 'Best practice', 'SEO'].map((l) => <li title={l}><Gauge value={100} dark class="h-12 w-12" /><span class="sr-only">{l}</span></li>)}
+            </ul>
+          </div>
+          <ul class="relative mt-8 space-y-4 text-lg">
+            {['Si apre in un attimo, anche in 4G', 'Pensato per chi cerca i tuoi servizi in zona', 'Ogni pagina accompagna verso una chiamata o un messaggio'].map((t) => (
+              <li class="flex gap-3"><span class="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-bd-green text-black"><Icon name="check" size={16} stroke={3} /></span>{t}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= COSA È INCLUSO (bento) -->
+  <section class="bg-gray-100 py-16 md:py-28">
+    <div class="container">
+      <div class="grid grid-cols-1 items-end gap-6 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow">Cosa è incluso</p>
+          <h2 class="text-4xl md:text-5xl">Tutto incluso, in un unico prezzo fisso</h2>
+        </div>
+        <p class="text-lg lg:pb-6">Dalla prima analisi alla formazione finale: nessun “extra” scoperto a metà lavoro, nessuna ora in più da pagare.</p>
+      </div>
+      <ul class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4" data-draw>
+        {INCLUDED.map((it, i) => (
+          <li class:list={['group rounded-3xl p-6 transition-colors duration-300 md:p-7', it.big ? 'bg-black text-white sm:col-span-2 lg:col-span-2' : 'bg-white hover:bg-bd-green']} style={`--d:${i * 120}ms`}>
+            <span class:list={['draw-badge grid h-14 w-14 place-items-center rounded-2xl', it.big ? 'bg-bd-green text-black' : 'bg-black text-bd-green']}>
+              <Icon name={it.icon} size={28} stroke={1.8} draw />
+            </span>
+            <h3 class:list={['mt-6 mb-2', it.big ? 'text-2xl text-white md:text-3xl' : 'text-xl']}>{it.title}</h3>
+            <p class:list={[it.big ? 'max-w-md text-gray-300' : 'text-sm text-gray-700 group-hover:text-black']}>{it.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================================================= COME LAVORIAMO -->
+  <section class="py-16 md:py-28">
+    <div class="container">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="eyebrow justify-center">Come lavoriamo</p>
+        <h2 class="text-4xl md:text-5xl">Dalla prima chiamata al sito online, in 4 passi</h2>
+      </div>
+      <ol class="bd-l-steps relative mt-14 grid grid-cols-1 gap-8 md:grid-cols-4 md:gap-6">
+        <span aria-hidden="true" class="bd-l-line absolute top-7 right-[12.5%] left-[12.5%] hidden h-1 rounded-full bg-gray-200 md:block"><span class="block h-full rounded-full bg-bd-green"></span></span>
+        {STEPS.map((st, i) => (
+          <li class="relative flex gap-5 md:flex-col md:items-center md:text-center">
+            <span class="relative z-10 grid h-14 w-14 shrink-0 place-items-center rounded-full bg-black text-xl font-extrabold text-bd-green ring-8 ring-white">{i + 1}</span>
+            <div>
+              <h3 class="mb-2 md:mt-5">{st.title}</h3>
+              <p class="text-gray-700">{st.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-12 text-center"><a href="#contatti" class="btn-secondary px-7 py-3.5 text-lg">Prenota la chiamata gratuita <Icon name="arrow" size={20} /></a></p>
+    </div>
+  </section>
+
+  <!-- ================================================= VICINO A TE -->
+  <section class="pb-16 md:pb-28">
+    <div class="container">
+      <div class="relative grid grid-cols-1 items-center gap-10 overflow-hidden rounded-[2rem] bg-black p-7 text-white md:p-12 lg:grid-cols-2 lg:gap-16 lg:p-16">
+        <div aria-hidden="true" class="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-bd-green/15 blur-3xl"></div>
+        <div class="relative">
+          <p class="eyebrow text-white!">Oderzo e provincia di Treviso</p>
+          <h2 class="text-4xl text-white md:text-5xl">Un professionista della tua zona, <span class="text-bd-green">non un call center</span></h2>
+          <p class="text-lg text-gray-300">Conosco il territorio e chi ci lavora. Possiamo vederci di persona nella tua attività o sentirci in videochiamata: scegli tu. In ogni caso parli sempre con me, dall’inizio alla fine.</p>
+          <ul class="mt-7 flex flex-wrap gap-2 text-sm">
+            <li class="rounded-full bg-bd-green px-3 py-1.5 font-bold text-black">Oderzo</li>
+            {TOWNS.map((t) => <li class="rounded-full bg-white/10 px-3 py-1.5 font-medium">{t.name}</li>)}
+          </ul>
+        </div>
+        <svg class="bd-l-map relative w-full" viewBox="-10 0 420 345" role="img" aria-label="Mappa stilizzata della provincia di Treviso con Oderzo al centro">
+          <path d="M22 62 Q120 8 222 18 Q305 28 345 108 Q398 158 384 214 Q356 262 262 252 Q218 322 160 338 Q88 322 40 272 Q4 202 14 130 Z" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)" stroke-width="1.5" stroke-dasharray="4 6" />
+          {TOWNS.map((t, i) => <line x1={ODERZO.x} y1={ODERZO.y} x2={t.x} y2={t.y} class="bd-l-ray" style={`--i:${i}`} stroke="#99ea48" stroke-width="1.5" stroke-linecap="round" pathLength="1" />)}
+          {TOWNS.map((t) => (
+            <g>
+              <circle cx={t.x} cy={t.y} r="4.5" fill="#fff" />
+              <text x={lab(t).x} y={lab(t).y} text-anchor={lab(t).anchor} fill="#d1d5db" font-size="12" font-weight="600">{t.name}</text>
+            </g>
+          ))}
+          <circle cx={ODERZO.x} cy={ODERZO.y} r="10" fill="#99ea48" class="bd-l-pulse" />
+          <circle cx={ODERZO.x} cy={ODERZO.y} r="10" fill="#99ea48" />
+          <text x={ODERZO.x} y={ODERZO.y - 20} text-anchor="middle" fill="#fff" font-size="17" font-weight="800">Oderzo</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= OFFERTA -->
+  {offer && <OfferBand g={g} offer={offer} />}
+
+  <!-- ================================================= RECENSIONI -->
+  <Reviews g={g} class="pb-16 md:pb-24" />
+
+  <!-- ================================================= FAQ -->
+  <Faq eyebrow="Domande frequenti" title="Prima di chiedere un preventivo" items={faq} />
+
+  <!-- ================================================= CONTATTI -->
+  <section id="contatti" class="relative overflow-hidden bg-black py-16 text-white md:py-28">
+    <div aria-hidden="true" class="bd-l-glow absolute -right-48 -bottom-48 h-[36rem] w-[36rem] rounded-full opacity-60"></div>
+    <div class="container relative grid grid-cols-1 gap-10 lg:grid-cols-5 lg:gap-16">
+      <div class="lg:col-span-2">
+        <p class="eyebrow text-white!">Parliamone</p>
+        <h2 class="text-4xl text-white md:text-5xl">Il tuo nuovo sito inizia da una chiamata di 25 minuti</h2>
+        <p class="text-lg text-gray-300">Gratis e senza impegno. Scrivimi qui, chiamami o mandami un messaggio su WhatsApp: ti rispondo entro un giorno lavorativo.</p>
+        <ul class="mt-8 space-y-3">
+          <li><a href={`tel:${s.contacts.phoneHref}`} data-bd-conv="phone" class="flex items-center gap-4 rounded-2xl bg-white/10 p-4 text-lg font-bold transition-colors hover:bg-bd-green hover:text-black"><span class="grid h-12 w-12 place-items-center rounded-full bg-bd-green text-black"><Icon name="phone" size={22} /></span>{s.contacts.phone}</a></li>
+          <li><a href={s.contacts.whatsapp} target="_blank" rel="noopener" data-bd-conv="whatsapp" class="flex items-center gap-4 rounded-2xl bg-white/10 p-4 text-lg font-bold transition-colors hover:bg-bd-green hover:text-black"><span class="grid h-12 w-12 place-items-center rounded-full bg-bd-green text-black"><Icon name="whatsapp" size={22} viewBox="-1.5 -1.5 27 27" /></span>{s.contacts.whatsappLabel}</a></li>
+        </ul>
+      </div>
+
+      <!-- sending: netlify/functions/contact.mjs (saved in the panel → Richieste + e-mail); behaviour in ../landing.ts -->
+      <div class="rounded-[2rem] bg-white p-6 text-gray-800 md:p-10 lg:col-span-3" data-bd-lform>
+        <div hidden class="text-lg text-black" role="status" tabindex="-1" data-bd-done set:html={rich(c.success ?? '')} />
+        <form action="/api/contact" method="post" data-sending={c.sending} data-error={c.error}>
+          <input type="hidden" name="lang" value="it">
+          <input type="hidden" name="page" value={Astro.url.pathname}>
+          <input type="hidden" name="source" value="">
+          <input type="hidden" name="topics[]" value="nuovo-sito">
+          <p class="mb-6 text-2xl font-bold text-black">Richiedi il tuo preventivo gratuito</p>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="sm:col-span-2"><label for="l-name" class={lbl}>{c.name} *</label><input id="l-name" name="name" type="text" autocomplete="name" required class={input}></div>
+            <div><label for="l-phone" class={lbl}>{c.phone} *</label><input id="l-phone" name="phone" type="tel" autocomplete="tel" required class={input}></div>
+            <div><label for="l-email" class={lbl}>{c.email} *</label><input id="l-email" name="email" type="email" autocomplete="email" required class={input}></div>
+            <div class="sm:col-span-2"><label for="l-msg" class={lbl}>Di cosa ti occupi e cosa ti serve?</label><textarea id="l-msg" name="message" rows="3" class={input} placeholder="Es. ho un’officina a Oderzo e vorrei un sito nuovo"></textarea></div>
+          </div>
+          <div class="hidden" aria-hidden="true"><label>{s.a11y.honeypot} <input type="text" name="company_url" tabindex="-1" autocomplete="off"></label></div>
+          <label class="mt-5 flex items-start gap-3 text-sm">
+            <input type="checkbox" name="privacy" required class="mt-0.5 h-5 w-5 shrink-0 accent-black">
+            <span set:html={rich(c.privacy, { link: 'underline' }) + ' *'} />
+          </label>
+          <p hidden class="mt-4 text-red-700" role="alert" data-bd-error></p>
+          <button type="submit" class="bd-l-cta mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-black px-7 py-4 text-lg font-bold text-white sm:w-auto"><span data-bd-label>{CTA}</span> <Icon name="arrow" size={22} /></button>
+        </form>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style is:global>
+  /* ---------- hero: grid + glow + highlighter */
+  .bd-l-grid {
+    background-image: linear-gradient(to right, rgb(0 0 0 / .06) 1px, transparent 1px), linear-gradient(to bottom, rgb(0 0 0 / .06) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 80% 70% at 70% 30%, #000 30%, transparent 75%);
+  }
+  .bd-l-glow { background: radial-gradient(circle, rgb(153 234 72 / .55), rgb(153 234 72 / 0) 65%); }
+  .bd-l-hl {
+    background: linear-gradient(transparent 58%, #99ea48 58%, #99ea48 92%, transparent 92%) no-repeat 0 0 / 100% 100%;
+    padding-inline: .06em; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  .bd-l-cta { box-shadow: 0 10px 30px -8px rgb(0 0 0 / .45); transition: transform .25s, box-shadow .25s, background-color .25s, color .25s; }
+  .bd-l-cta:hover { transform: translateY(-2px); background: #99ea48; color: #000; box-shadow: 0 16px 36px -10px rgb(63 122 11 / .6); }
+  .bd-l-bar a:hover { opacity: .85; }
+
+  /* ---------- marquee */
+  @media (prefers-reduced-motion: no-preference) {
+    .bd-l-track { animation: bd-l-marquee 38s linear infinite; }
+    .bd-l-marquee:hover .bd-l-track { animation-play-state: paused; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bd-l-track > ul[aria-hidden] { display: none; } .bd-l-track { flex-wrap: wrap; width: auto; justify-content: center; } }
+  @keyframes bd-l-marquee { to { transform: translateX(calc(-50% - 1rem)); } }
+
+  /* ---------- motion (only when allowed): hero entrance, highlighter sweep, ping, map, steps line */
+  @media (prefers-reduced-motion: no-preference) {
+    .bd-l-in { animation: bd-l-up .8s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 120ms + 150ms); }
+    .bd-l-hero .bd-l-hl { animation: bd-l-sweep 1s cubic-bezier(.65, 0, .35, 1) .35s both; }
+    .bd-l-ping::after { content: ""; position: absolute; inset: 0; border-radius: 999px; background: #99ea48; animation: bd-l-ping 2s cubic-bezier(0, 0, .2, 1) infinite; z-index: -1; }
+    .bd-l-pulse { transform-box: fill-box; transform-origin: center; animation: bd-l-pulse 2.2s ease-out infinite; }
+    .bd-l-ray { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bd-l-draw 1.4s cubic-bezier(.65, 0, .35, 1) forwards; animation-delay: calc(var(--i) * 140ms); animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    @supports (animation-timeline: view()) {
+      .bd-l-line > span { transform-origin: left; animation: bd-l-grow linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+    }
+  }
+  @supports not (animation-timeline: view()) { .bd-l-line > span { transform: none; } }
+  @keyframes bd-l-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes bd-l-sweep { from { background-size: 0 100%; } to { background-size: 100% 100%; } }
+  @keyframes bd-l-ping { 75%, 100% { transform: scale(2); opacity: 0; } }
+  @keyframes bd-l-pulse { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(3.4); opacity: 0; } }
+  @keyframes bd-l-draw { to { stroke-dashoffset: 0; } }
+  @keyframes bd-l-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+</style>

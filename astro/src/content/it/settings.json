@@ -244,6 +244,9 @@
     "psiForm": "Analizza il tuo sito con PageSpeed Insights",
     "honeypot": "Lascia vuoto"
   },
+  "landing": {
+    "sitiWebTreviso": true
+  },
   "llms": {
     "enabled": true,
     "markdownEnabled": true,

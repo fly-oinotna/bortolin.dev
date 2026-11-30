@@ -1,0 +1,20 @@
+---
+// LANDING PAGES for ad campaigns: /landing/<slug>/ (Italian only, noindex, not in sitemap/llms.txt).
+// Each landing lives in its own folder: src/landing/<slug>/Page.astro (sections inline, static copy).
+// Switch in Keystatic → Impostazioni → Landing: the key is the slug in camelCase ("siti-web-treviso" → "sitiWebTreviso").
+// Switched off = the page isn't built (404). New landing: new folder + one switch in keystatic.config.ts (settings → landing).
+import { read } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const pages = import.meta.glob<{ default: any }>('/src/landing/*/Page.astro', { eager: true });
+  const settings: any = await read('settings', 'it');
+  const camel = (slug: string) => slug.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
+  return Object.entries(pages)
+    .map(([path, mod]) => ({ slug: path.split('/').at(-2)!, Page: mod.default }))
+    .filter(({ slug }) => settings.landing?.[camel(slug)] === true)
+    .map(({ slug, Page }) => ({ params: { slug }, props: { Page } }));
+}
+
+const { Page } = Astro.props;
+---
+<Page />

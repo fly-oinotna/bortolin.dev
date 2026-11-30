@@ -1,0 +1,90 @@
+---
+// Layout of the LANDING PAGES (/landing/<slug>/): no menu, logo only (centred, not a link: no way out but the CTAs),
+// minimal footer, sticky call / WhatsApp / form bar on smartphones.
+// noindex: ad pages, they must not compete on Google with the service pages (Google Ads reads them anyway).
+// Conversions for GTM (dataLayer): bd_lead_form (form sent), bd_click_phone, bd_click_whatsapp, all with { landing }.
+import '../styles/global.css';
+import GoogleTagManager from '../components/layout/GoogleTagManager.astro';
+import CookieBanner from '../components/cookies/CookieBanner.astro';
+import Icon from '../components/ui/Icon.astro';
+import { href } from '../lib/links';
+import { gscCode, gtmId } from '../lib/google';
+import type { Globals } from '../lib/content';
+
+interface Props {
+  g: Globals;
+  title: string;
+  description: string;
+  /** landing slug, sent with the conversion events */
+  slug: string;
+  /** label of the form button in the sticky bar */
+  formLabel: string;
+}
+const { g, title, description, slug, formLabel } = Astro.props;
+const s = g.settings;
+const site = Astro.site ?? new URL('https://bortolin.dev');
+const canonical = new URL(Astro.url.pathname, site).href;
+const gtm = gtmId(g.google.tagManager.gtmId);
+const gsc = gscCode(g.google.searchConsole.gscCode);
+const files = import.meta.glob<{ default: { src: string } }>('/src/assets/images/**/*.svg', { eager: true });
+const iconSvg = s.general.icon?.toLowerCase().endsWith('.svg') ? files[s.general.icon]?.default.src : undefined;
+---
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <meta name="robots" content="noindex, follow">
+  {gsc && <meta name="google-site-verification" content={gsc}>}
+  <link rel="canonical" href={canonical}>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content={s.general.siteName}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  {iconSvg && <link rel="icon" href={iconSvg} type="image/svg+xml">}
+  <link rel="icon" href="/icons/96.png" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/180.png">
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script is:inline>document.documentElement.classList.add('js')</script>
+  {gtm && !g.cookies.general.enabled && <GoogleTagManager id={gtm} />}
+  <script src="../scripts/main.js"></script>
+  <script src="./landing.ts"></script>
+</head>
+<body class="bd-landing" data-landing={slug}>
+  {gtm && !g.cookies.general.enabled && <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${gtm}`} height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>}
+
+  <header class="absolute inset-x-0 top-0 z-30">
+    <div class="container flex h-24 items-center justify-center">
+      <span class="flex items-center text-2xl font-bold text-black lg:text-3xl">bortolin<span class="grid h-14 w-14 place-items-center rounded-full bg-bd-green text-xl">.dev</span></span>
+    </div>
+  </header>
+
+  <main id="contenuto">
+    <slot />
+  </main>
+
+  <footer class="bg-black pt-10 pb-28 text-center text-xs text-gray-400 md:pb-10">
+    <div class="container">
+      <p>© {new Date().getFullYear()} <span class="font-semibold text-white">{s.general.siteName}</span> - {s.footer.vatLabel} {s.contacts.vat}</p>
+      <p class="mt-1">
+        {s.footer.legal.map((l, i) => <>{i > 0 && ' - '}<a class="font-semibold text-gray-200 hover:underline" href={href(l.link)}>{l.label}</a></>)}
+      </p>
+    </div>
+  </footer>
+
+  <!-- sticky bar on smartphones: the three ways to get in touch, always under the thumb -->
+  <nav aria-label={s.a11y.contacts} class="bd-l-bar fixed inset-x-3 bottom-3 z-50 grid grid-cols-3 gap-1.5 rounded-full bg-black p-1.5 shadow-2xl md:hidden">
+    <a href={`tel:${s.contacts.phoneHref}`} data-bd-conv="phone" class="flex items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold text-white"><Icon name="phone" size={18} />Chiama</a>
+    <a href={s.contacts.whatsapp} target="_blank" rel="noopener" data-bd-conv="whatsapp" class="flex items-center justify-center gap-1.5 rounded-full py-3 text-sm font-semibold text-white"><Icon name="whatsapp" size={18} viewBox="-1.5 -1.5 27 27" />WhatsApp</a>
+    <a href="#contatti" class="flex items-center justify-center rounded-full bg-bd-green py-3 text-sm font-bold text-black">{formLabel}</a>
+  </nav>
+
+  {g.cookies.general.enabled && <CookieBanner g={g} gtm={gtm} />}
+</body>
+</html>

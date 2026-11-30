@@ -19,6 +19,7 @@ export const STRINGS: Record<string, Tr> = {
   'Lingua': S('Language', 'Idioma', 'Sprache'),
   'Stato': S('Status', 'Estado', 'Status'),
   'Note': S('Notes', 'Notas', 'Notizen'),
+  'Origine': S('Source', 'Origen', 'Herkunft'),
   'Pagina': S('Page', 'Página', 'Seite'),
   'Immagine': S('Image', 'Imagen', 'Bild'),
   'e': S('and', 'y', 'und'),

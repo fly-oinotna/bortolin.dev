@@ -76,6 +76,7 @@ function render(box: HTMLElement) {
     ${list.length ? list.map((x) => `<article class="bd-lead${x.status === 'nuova' ? ' new' : ''}" data-id="${esc(x.id)}">
       <header><b>${esc(x.name)}</b><span class="muted">${esc(df.format(new Date(x.createdAt)))} · ${esc(String(x.lang || 'it').toUpperCase())}${x.page ? ` · ${esc(t('da {s}', { s: x.page }))}` : ''}</span></header>
       <div class="contacts"><a href="mailto:${esc(x.email)}">${esc(x.email)}</a><a href="tel:${esc(String(x.phone).replace(/\s/g, ''))}">${esc(x.phone)}</a>${x.website ? `<span>${esc(x.website)}</span>` : ''}</div>
+      ${x.source ? `<div class="muted">${esc(t('Origine'))}: ${esc(x.source)}</div>` : ''}
       ${x.topics?.length ? `<div class="chips">${x.topics.map((t: string) => `<span>${esc(TOPIC_LABEL[t] ?? t)}</span>`).join('')}</div>` : ''}
       ${x.message ? `<div class="msg">${esc(x.message)}</div>` : ''}
       ${x.emailFailed ? `<p class="warn">${esc(t('L’email di notifica non era partita: questa richiesta l’hai solo qui.'))}</p>` : ''}
