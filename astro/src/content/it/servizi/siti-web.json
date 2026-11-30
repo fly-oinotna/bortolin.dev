@@ -3,7 +3,7 @@
     "breadcrumb": "Siti web",
     "eyebrow": "Siti web chiavi in mano",
     "title": "Realizzazione siti web che portano clienti",
-    "text": "Siti vetrina, e-commerce e progetti su misura: **veloci, trovati su Google e pronti per l’intelligenza artificiale**. Design, testi, SEO, tracciamento e formazione sono già inclusi. Un solo preventivo, a **prezzo fisso**.\n",
+    "text": "Siti vetrina, e-commerce e portali web su misura: **veloci, trovati su Google e pronti per l’intelligenza artificiale**. Design, testi, SEO, tracciamento e formazione sono già inclusi. Un solo preventivo, a **prezzo fisso**.\n",
     "ctaLabel": "Richiedi un preventivo",
     "ctaLink": {
       "discriminant": "#contatti"
@@ -69,8 +69,8 @@
       },
       {
         "icon": "stack",
-        "title": "Progetti su misura",
-        "text": "Siti multilingua, aree riservate, e-learning, configuratori e integrazioni con i tuoi gestionali.",
+        "title": "Portali web e progetti su misura",
+        "text": "Portali web con aree riservate, siti multilingua, e-learning, configuratori e integrazioni con i tuoi gestionali.",
         "audience": "Per esigenze particolari"
       }
     ]
@@ -236,6 +236,10 @@
         "answer": "No, se la migrazione è fatta bene. Prima del lancio mappo tutte le pagine esistenti e imposto i reindirizzamenti, così Google e i visitatori trovano subito i nuovi indirizzi.\n"
       },
       {
+        "question": "Realizzi anche portali web?",
+        "answer": "Sì. Oltre a siti vetrina ed e-commerce mi occupo della **realizzazione di portali web**: aree riservate per clienti o agenti, cataloghi, più lingue e integrazioni con gestionali e CRM. Lo sviluppo del sito internet parte sempre da un’analisi di cosa ti serve davvero, così paghi solo le funzioni che userai.\n"
+      },
+      {
         "question": "Che tecnologia usi?",
         "answer": "Quella giusta per te. WordPress se vuoi gestire i contenuti in autonomia, soluzioni su misura quando contano soprattutto velocità e sicurezza. In ogni caso niente page builder pesanti, che rallentano il sito.\n"
       },
@@ -270,8 +274,8 @@
     ]
   },
   "seo": {
-    "title": "Realizzazione siti web chiavi in mano | bortolin.dev",
-    "description": "Siti vetrina, e-commerce e su misura: design, testi, SEO, velocità Lighthouse, tracciamento e formazione inclusi. Prezzo fisso, e il sito è tuo.",
+    "title": "Realizzazione siti e portali web chiavi in mano | bortolin.dev",
+    "description": "Sviluppo siti internet e portali web su misura: vetrina, e-commerce e aree riservate. Design, testi, SEO e velocità inclusi, a prezzo fisso.",
     "robots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
     "sitemapExclude": false,
     "aboutPage": false,
