@@ -15,10 +15,10 @@ const services = nav.mega.groups.flatMap((g) => g.items);
     </button>
   </div>
   <nav aria-label={s.a11y.mobileNav} class="container py-6">
-    <details class="group rounded-2xl bg-gray-100" open>
+    <details class="bd-acc group rounded-2xl bg-gray-100" open>
       <summary class="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-lg font-semibold text-black">
         <a href={href(nav.main.servicesLink)} class="underline-offset-4 hover:underline">{nav.main.servicesLabel}</a>
-        <span class="grid h-9 w-9 place-items-center rounded-full bg-white"><span class="sr-only">{s.a11y.toggleServices}</span><Icon name="chevron" size={20} stroke={2.5} class="transition-transform group-open:rotate-180" /></span>
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-white"><span class="sr-only">{s.a11y.toggleServices}</span><Icon name="chevron" size={20} stroke={2.5} class="bd-acc-chevron" /></span>
       </summary>
       <ul class="grid gap-1 px-3 pb-4">
         {services.map((it) => <li><a class:list={['block rounded-xl px-3 py-2 hover:bg-white', it.bold && 'font-semibold']} href={href(it.link)}>{it.label}</a></li>)}

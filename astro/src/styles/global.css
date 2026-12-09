@@ -329,3 +329,26 @@
 .bd-build:not([data-step="1"]) .bd-build-phone { animation: bd-float 5s ease-in-out .6s infinite; }
 @keyframes bd-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 @media (prefers-reduced-motion: reduce) { .bd-build-window { transform: none !important; } .bd-build-scan, .bd-build-phone { animation: none !important; } }
+
+/* ------------------------------------------------------------------
+   Fisarmoniche (<details class="bd-acc">): apertura e chiusura fluide, chevron che ruota con un piccolo rimbalzo.
+   Animazione dell'altezza con ::details-content + interpolate-size (Chrome/Edge; negli altri browser si apre subito,
+   con la sola dissolvenza del contenuto). Con "riduci movimento" niente animazioni.
+------------------------------------------------------------------- */
+.bd-acc-chevron { transition: transform .5s cubic-bezier(.34, 1.56, .64, 1); }
+/* cerchio del chevron: grigio → verde al passaggio del mouse → nero con chevron verde quando è aperta */
+.bd-acc-icon { background: var(--color-gray-100); color: #000; transition: background-color .3s, color .3s; }
+.bd-acc:not([open]) > summary:hover .bd-acc-icon { background: var(--color-bd-green); }
+.bd-acc[open] .bd-acc-icon { background: #000; color: var(--color-bd-green); }
+.bd-acc[open] .bd-acc-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .bd-acc { interpolate-size: allow-keywords; }
+  .bd-acc::details-content {
+    block-size: 0; overflow-y: clip;
+    transition: block-size .45s cubic-bezier(.2, .7, .2, 1), content-visibility .45s allow-discrete;
+  }
+  .bd-acc[open]::details-content { block-size: auto; }
+  .bd-acc-body { opacity: 0; transform: translateY(-8px); transition: opacity .35s ease, transform .45s cubic-bezier(.2, .7, .2, 1); }
+  .bd-acc[open] .bd-acc-body { opacity: 1; transform: none; transition-delay: .08s; }
+}
+@media (prefers-reduced-motion: reduce) { .bd-acc-chevron { transition: none; } }

@@ -43,6 +43,8 @@ export default async (req) => {
     message: clip(f.get('message'), 5000),
     page: clip(f.get('page'), 300),
     lang: clip(f.get('lang'), 5) || 'it',
+    // landing pages: campaign that brought the visitor (gclid, utm_*…), see src/landing/landing.ts
+    source: clip(f.get('source'), 500),
   };
   if (!d.name || !EMAIL.test(d.email) || !d.phone || !f.get('privacy')) return back(false);
 
@@ -59,7 +61,7 @@ export default async (req) => {
   // 2. email con Resend
   const rows = [
     ['Nome', d.name], ['E-mail', d.email], ['Telefono', d.phone], ['Sito attuale', d.website],
-    ['Argomenti', d.topics.join(', ')], ['Lingua', d.lang.toUpperCase()], ['Pagina', d.page],
+    ['Argomenti', d.topics.join(', ')], ['Lingua', d.lang.toUpperCase()], ['Pagina', d.page], ['Origine', d.source],
   ].filter(([, v]) => v);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + (d.message ? `\n\nMessaggio:\n${d.message}` : '') + '\n\nGestisci la richiesta: https://bortolin.dev/admin';
   const html = `<table cellpadding="6" style="border-collapse:collapse;font:15px/1.5 sans-serif">${rows

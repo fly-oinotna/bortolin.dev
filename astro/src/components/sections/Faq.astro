@@ -1,5 +1,5 @@
 ---
-// Domande frequenti (fisarmonica nativa <details>, una aperta alla volta)
+// Domande frequenti (fisarmonica nativa <details>, una aperta alla volta; animazioni in global.css → .bd-acc)
 import SectionHeading from '../ui/SectionHeading.astro';
 import Rich from '../ui/Rich.astro';
 import Icon from '../ui/Icon.astro';
@@ -19,12 +19,14 @@ const { n, eyebrow, title, text, items, class: cls = 'pb-16 md:pb-24', ctaLabel,
     </SectionHeading>
     <div class="divide-y divide-gray-200 border-y border-gray-200 lg:col-span-2">
       {items.map((it) => (
-        <details class="group py-5" name="faq">
-          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-black">
-            {it.question}
-            <span aria-hidden="true" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gray-100 transition-transform group-open:rotate-45">+</span>
+        <details class="bd-acc group py-5" name="faq">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold text-black [&::-webkit-details-marker]:hidden">
+            <span>{it.question}</span>
+            <span aria-hidden="true" class="bd-acc-icon grid h-9 w-9 shrink-0 place-items-center rounded-full">
+              <Icon name="chevron" size={18} stroke={2.75} class="bd-acc-chevron" />
+            </span>
           </summary>
-          <Rich value={it.answer} class="mt-3" gap="mt-3" />
+          <div class="bd-acc-body pt-3"><Rich value={it.answer} gap="mt-3" /></div>
         </details>
       ))}
     </div>

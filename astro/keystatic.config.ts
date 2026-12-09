@@ -455,6 +455,10 @@ const singletons = {
       psiForm: t('Test PageSpeed: modulo'),
       honeypot: t('Campo anti-spam'),
     }),
+    // one switch per landing page (src/landing/<slug>/): off = the page isn't built and its address gives 404
+    landing: shared(group('Landing', {
+      sitiWebTreviso: check('Siti web Treviso (/landing/siti-web-treviso/)'),
+    })),
     llms: shared(group('llms.txt', {
       enabled: toggle('Attiva llms.txt', true),
       markdownEnabled: check('Attiva Markdown', true),
