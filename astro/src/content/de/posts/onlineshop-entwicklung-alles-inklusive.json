@@ -10,7 +10,7 @@
   "seo": {
     "title": "Onlineshop-Entwicklung: alles inklusive | bortolin.dev",
     "description": "Onlineshop erstellen lassen ohne Plugins und Aufpreis: einfaches Backend, Lighthouse 100, Zahlung, Versand und Retouren inklusive. Beispiel aus Würzburg.",
-    "ogImage": "",
+    "ogImage": "/src/assets/images/social/og-blog-onlineshop-entwicklung-alles-inklusive.png",
     "robots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
     "sitemapExclude": false,
     "aboutPage": false,

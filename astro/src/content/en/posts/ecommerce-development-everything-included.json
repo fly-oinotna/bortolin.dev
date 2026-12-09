@@ -10,7 +10,7 @@
   "seo": {
     "title": "Ecommerce development, all built in | bortolin.dev",
     "description": "Ecommerce development with no plugins or extra fees: a simple admin, Lighthouse 100, payments, shipping and returns built in. Example: a studio in Austin.",
-    "ogImage": "",
+    "ogImage": "/src/assets/images/social/og-blog-ecommerce-development-everything-included.png",
     "robots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
     "sitemapExclude": false,
     "aboutPage": false,
