@@ -763,7 +763,7 @@ export const servizi = () => ({
 
 /** Settori dei casi studio (filtri dell'archivio) */
 export const SECTORS = [
-  { value: 'aziende', label: 'Aziende' }, { value: 'servizi', label: 'Servizi professionali' },
+  { value: 'ecommerce', label: 'E-commerce' }, { value: 'aziende', label: 'Aziende' }, { value: 'servizi', label: 'Servizi professionali' },
   { value: 'formazione', label: 'Formazione' }, { value: 'multilingua', label: 'Multilingua' },
 ];
 

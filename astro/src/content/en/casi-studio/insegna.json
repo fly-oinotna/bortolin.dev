@@ -1,0 +1,172 @@
+{
+  "title": "Insegna",
+  "card": {
+    "domain": "insegna.studio",
+    "sectors": [
+      "ecommerce",
+      "servizi"
+    ],
+    "tags": [
+      "E-commerce services",
+      "Animation and 3D",
+      "Astro + CMS"
+    ],
+    "summary": "Online shops for independent stores around Treviso, Italy: bespoke shops, product photography, 3D scanning and in-store training.",
+    "features": [
+      "Bespoke animation in every section, from the illustrated storefront to a shop that changes style",
+      "A real 3D object you can spin with your mouse or a finger",
+      "Lighthouse 100 in all four categories, on phones and desktops"
+    ],
+    "dark": false,
+    "desktopImage": "@it",
+    "desktopAlt": "Home page of insegna.studio, e-commerce development in Treviso",
+    "mobileImage": "@it",
+    "mobileAlt": "insegna.studio on a phone",
+    "longImage": "@it",
+    "longAlt": "Full home page of insegna.studio"
+  },
+  "hero": {
+    "eyebrow": "Case study",
+    "intro": "A website that shows what it can do before it says a word: animation in every section, a 3D object you spin with a finger and a perfect 100 for performance.",
+    "tags": [
+      "E-commerce services",
+      "Animation and 3D",
+      "Astro + CMS"
+    ],
+    "ctaLabel": "I want a project like this",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    },
+    "details": [
+      {
+        "label": "Project",
+        "value": "insegna.studio"
+      },
+      {
+        "label": "Sector",
+        "value": "E-commerce for independent stores"
+      },
+      {
+        "label": "Area",
+        "value": "Treviso, Italy"
+      },
+      {
+        "label": "Project type",
+        "value": "Services website with animation and 3D"
+      },
+      {
+        "label": "Technology",
+        "value": "Astro + my own CMS"
+      }
+    ]
+  },
+  "client": {
+    "eyebrow": "The project",
+    "title": "What Insegna does",
+    "text": "Insegna takes independent stores around Treviso online: bespoke shops, product photos and descriptions, 3D scanning and training for whoever will run the shop day to day. The website had to explain all this to shop owners, simply and with a touch of wonder.\n",
+    "challengeLabel": "The challenge",
+    "challengeText": "Store owners don’t buy a website: they buy the confidence that their store will still feel like itself online. The site had to get that across in seconds, without turning slow or heavy.",
+    "challengePoints": [
+      "Four different services to tell apart at a glance",
+      "Showing the result instead of describing it",
+      "Rich animation, yet Lighthouse 100 on every page"
+    ]
+  },
+  "solution": {
+    "eyebrow": "The solution",
+    "title": "What I built",
+    "text": "Every animation has a job: to make a service clear at a glance. Everything is designed from scratch, with no themes and no plugins.\n",
+    "items": [
+      {
+        "icon": "sparkles",
+        "title": "Animation that explains",
+        "text": "The illustrated store comes alive with orders and deliveries, the city in the headline keeps changing, and a draggable handle shows the shop window next to the online store."
+      },
+      {
+        "icon": "layers",
+        "title": "One shop, three styles",
+        "text": "One tap and the same demo shop changes its look: ceramics, leather goods, shoes. It’s instantly clear why an off-the-shelf theme isn’t enough."
+      },
+      {
+        "icon": "image",
+        "title": "A 3D object to spin",
+        "text": "The 3D scanning service introduces itself: a real object to rotate with your mouse or a finger, on phones too."
+      },
+      {
+        "icon": "bolt",
+        "title": "As fast as an empty page",
+        "text": "Lightweight pages and CSS animation: 100 out of 100 for performance, accessibility, best practices and SEO, with structured data and social images on every page."
+      }
+    ]
+  },
+  "showcase": {
+    "eyebrow": "The website",
+    "title": "The result, on every screen",
+    "text": "Hover over the page to scroll through it.\n",
+    "scrollLabel": "Scrollable preview of the insegna.studio home page",
+    "mobileCaption": "Phone version"
+  },
+  "results": {
+    "eyebrow": "The comparison",
+    "title": "Off-the-shelf theme or made to measure",
+    "beforeLabel": "A site built on a theme",
+    "before": [
+      "Looks like a thousand other websites",
+      "Generic animation, or none at all",
+      "Plugins slowing down every page",
+      "The service can only be explained in words"
+    ],
+    "afterLabel": "insegna.studio",
+    "after": [
+      "An identity designed from scratch, colour by colour",
+      "Every section has its own animation, built to explain",
+      "Lighthouse 100 in every category, with no plugins",
+      "You see and try the service: drag it, tap it, spin it"
+    ],
+    "kpis": [
+      {
+        "label": "Lighthouse",
+        "value": "100",
+        "note": "In all 4 categories, on phones and desktops"
+      },
+      {
+        "label": "Third-party plugins",
+        "value": "0",
+        "note": "Every feature is custom-built"
+      },
+      {
+        "label": "Cookies before consent",
+        "value": "0",
+        "note": "Analytics only start once the visitor says yes"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Your project could be next",
+    "text": "Tell me about your business on a free 25-minute call: I’ll tell you how I’d approach it, how long it would take and the fixed price.",
+    "ctaLabel": "Book a free call",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    }
+  },
+  "contact": {
+    "title": "Want a website like this?",
+    "formTitle": "Get a free quote",
+    "topics": [
+      "nuovo-sito"
+    ]
+  },
+  "seo": {
+    "title": "Insegna: animated website with Lighthouse 100 | bortolin.dev",
+    "description": "Case study insegna.studio: e-commerce development in Treviso, Italy, told through bespoke animation, an interactive 3D object and Lighthouse 100. Built with Astro.",
+    "robots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+    "sitemapExclude": false,
+    "aboutPage": false,
+    "contactPage": false,
+    "product": false,
+    "customMarkup": false,
+    "ogImage": "",
+    "customMarkupCode": ""
+  },
+  "original": "insegna"
+}

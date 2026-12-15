@@ -1,0 +1,172 @@
+{
+  "title": "Insegna",
+  "card": {
+    "domain": "insegna.studio",
+    "sectors": [
+      "ecommerce",
+      "servizi"
+    ],
+    "tags": [
+      "E-Commerce-Dienstleistung",
+      "Animationen und 3D",
+      "Astro + CMS"
+    ],
+    "summary": "Onlineshops für unabhängige Geschäfte rund um Treviso (Italien): maßgeschneiderte Shops, Produktfotos, 3D-Scans und Schulung direkt im Laden.",
+    "features": [
+      "Eine eigene Animation in jedem Abschnitt, vom illustrierten Ladengeschäft bis zum Shop, der seinen Stil wechselt",
+      "Ein echtes 3D-Objekt, das sich mit Maus oder Finger drehen lässt",
+      "Lighthouse 100 in allen vier Kategorien, auf Smartphone und Desktop"
+    ],
+    "dark": false,
+    "desktopImage": "@it",
+    "desktopAlt": "Startseite von insegna.studio, E-Commerce-Entwicklung in Treviso",
+    "mobileImage": "@it",
+    "mobileAlt": "insegna.studio auf dem Smartphone",
+    "longImage": "@it",
+    "longAlt": "Vollständige Startseite von insegna.studio"
+  },
+  "hero": {
+    "eyebrow": "Fallstudie",
+    "intro": "Eine Website, die zeigt, was sie kann, bevor sie es erklärt: Animationen in jedem Abschnitt, ein 3D-Objekt zum Drehen mit dem Finger und 100 von 100 Punkten bei der Performance.",
+    "tags": [
+      "E-Commerce-Dienstleistung",
+      "Animationen und 3D",
+      "Astro + CMS"
+    ],
+    "ctaLabel": "Ich möchte ein ähnliches Projekt",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    },
+    "details": [
+      {
+        "label": "Projekt",
+        "value": "insegna.studio"
+      },
+      {
+        "label": "Branche",
+        "value": "Onlineshops für den Einzelhandel"
+      },
+      {
+        "label": "Region",
+        "value": "Treviso, Italien"
+      },
+      {
+        "label": "Projektart",
+        "value": "Dienstleistungswebsite mit Animationen und 3D"
+      },
+      {
+        "label": "Technologie",
+        "value": "Astro + mein eigenes CMS"
+      }
+    ]
+  },
+  "client": {
+    "eyebrow": "Das Projekt",
+    "title": "Was Insegna macht",
+    "text": "Insegna bringt unabhängige Geschäfte rund um Treviso ins Netz: maßgeschneiderte Shops, Produktfotos und -texte, 3D-Scans und Schulungen für alle, die den Shop täglich betreuen. Die Website sollte das Ladeninhabern einfach erklären, mit einer Prise Staunen.\n",
+    "challengeLabel": "Die Herausforderung",
+    "challengeText": "Wer ein Geschäft hat, kauft keine Website, sondern die Gewissheit, dass sein Laden auch online er selbst bleibt. Die Website musste das in Sekunden vermitteln, ohne langsam oder schwerfällig zu werden.",
+    "challengePoints": [
+      "Vier verschiedene Leistungen, auf einen Blick unterscheidbar",
+      "Das Ergebnis zeigen, statt es zu beschreiben",
+      "Aufwendige Animationen und trotzdem Lighthouse 100 auf jeder Seite"
+    ]
+  },
+  "solution": {
+    "eyebrow": "Die Lösung",
+    "title": "Was ich umgesetzt habe",
+    "text": "Jede Animation hat eine Aufgabe: eine Leistung auf einen Blick verständlich zu machen. Alles ist von Grund auf gestaltet, ohne Themes und ohne Plugins.\n",
+    "items": [
+      {
+        "icon": "sparkles",
+        "title": "Animationen, die erklären",
+        "text": "Der illustrierte Laden erwacht mit Bestellungen und Lieferungen zum Leben, die Stadt in der Überschrift wechselt, und ein Schieberegler vergleicht Schaufenster und Onlineshop."
+      },
+      {
+        "icon": "layers",
+        "title": "Ein Shop, drei Stile",
+        "text": "Ein Tipp, und derselbe Demo-Shop sieht ganz anders aus: Keramik, Lederwaren, Schuhe. Sofort ist klar, warum ein fertiges Theme nicht reicht."
+      },
+      {
+        "icon": "image",
+        "title": "Ein 3D-Objekt zum Drehen",
+        "text": "Der 3D-Scan von Produkten stellt sich selbst vor: ein echtes Objekt, das sich mit Maus oder Finger drehen lässt, auch auf dem Smartphone."
+      },
+      {
+        "icon": "bolt",
+        "title": "Schnell wie eine leere Seite",
+        "text": "Schlanke Seiten und CSS-Animationen: 100 von 100 bei Performance, Barrierefreiheit, Best Practices und SEO, mit strukturierten Daten und Social-Media-Bildern auf jeder Seite."
+      }
+    ]
+  },
+  "showcase": {
+    "eyebrow": "Die Website",
+    "title": "Das Ergebnis, auf jedem Bildschirm",
+    "text": "Fahren Sie mit der Maus über die Seite, um sie zu scrollen.\n",
+    "scrollLabel": "Scrollbare Vorschau der Startseite von insegna.studio",
+    "mobileCaption": "Mobile Version"
+  },
+  "results": {
+    "eyebrow": "Der Vergleich",
+    "title": "Fertiges Theme oder maßgeschneidert",
+    "beforeLabel": "Eine Website mit Theme",
+    "before": [
+      "Sieht aus wie tausend andere Websites",
+      "Beliebige Animationen oder gar keine",
+      "Plugins, die jede Seite bremsen",
+      "Die Leistung lässt sich nur mit Worten erklären"
+    ],
+    "afterLabel": "insegna.studio",
+    "after": [
+      "Ein eigener Auftritt, Farbe für Farbe neu gestaltet",
+      "Jeder Abschnitt mit eigener Animation, die erklärt",
+      "Lighthouse 100 in allen Kategorien, ohne Plugins",
+      "Die Leistung zum Anschauen und Ausprobieren: ziehen, tippen, drehen"
+    ],
+    "kpis": [
+      {
+        "label": "Lighthouse",
+        "value": "100",
+        "note": "In allen 4 Kategorien, auf Smartphone und Desktop"
+      },
+      {
+        "label": "Fremde Plugins",
+        "value": "0",
+        "note": "Jede Funktion ist maßgeschneidert"
+      },
+      {
+        "label": "Cookies vor der Einwilligung",
+        "value": "0",
+        "note": "Statistiken starten erst nach dem Ja der Besucher"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Die nächste Erfolgsgeschichte könnte Ihre sein",
+    "text": "Erzählen Sie mir im kostenlosen 25-Minuten-Gespräch von Ihrem Unternehmen: Ich sage Ihnen, wie ich vorgehen würde, wie lange es dauert und zu welchem Festpreis.",
+    "ctaLabel": "Kostenloses Gespräch buchen",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    }
+  },
+  "contact": {
+    "title": "Sie möchten so eine Website?",
+    "formTitle": "Kostenloses Angebot anfordern",
+    "topics": [
+      "nuovo-sito"
+    ]
+  },
+  "seo": {
+    "title": "Insegna: animierte Website mit Lighthouse 100 | bortolin.dev",
+    "description": "Fallstudie insegna.studio: E-Commerce-Entwicklung in Treviso, erzählt mit eigenen Animationen, einem interaktiven 3D-Objekt und Lighthouse 100. Mit Astro gebaut.",
+    "robots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+    "sitemapExclude": false,
+    "aboutPage": false,
+    "contactPage": false,
+    "product": false,
+    "customMarkup": false,
+    "ogImage": "",
+    "customMarkupCode": ""
+  },
+  "original": "insegna"
+}

@@ -28,6 +28,10 @@
     "allLabel": "Todos",
     "filters": [
       {
+        "value": "ecommerce",
+        "label": "E-commerce"
+      },
+      {
         "value": "aziende",
         "label": "Empresas"
       },
@@ -45,8 +49,9 @@
       }
     ],
     "items": [
-      "projsystem",
-      "european-forensic-institute"
+      "insegna",
+      "european-forensic-institute",
+      "projsystem"
     ],
     "tagsLabel": "Puntos clave",
     "nextTitle": "El próximo puede ser el tuyo",
