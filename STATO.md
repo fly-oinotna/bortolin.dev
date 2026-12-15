@@ -30,5 +30,3 @@ Decisioni, avanzamento e prossimi passi (per Antonio). Il sito è in `astro/`, d
 
 ## Prossimi passi
 - A ogni nuovo post sui social: aggiungerlo nel Link in bio (in cima all'elenco) con il suo testo alternativo.
-- `src/content/it/offerte/nuovo-sito-3-mesi-seo.json` ha una modifica locale non committata (non fatta in questa
-  sessione): decidere se tenerla.
