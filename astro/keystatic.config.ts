@@ -206,6 +206,7 @@ const singletons = {
       items: fields.array(fields.object({
         title: title(null),
         image: image('link-in-bio', 'Immagine', { required: true, description: 'La stessa del post, in formato 4:5 (es. 1080×1350).' }),
+        imageAlt: fields.text({ label: 'Immagine: testo alternativo', description: 'Le scritte dell’immagine e cosa si vede, come il testo alternativo del post su Instagram.', multiline: true, validation: { isRequired: true } }),
         caption: ta('Didascalia'),
         link: destination('Pagina, articolo o caso studio'),
       }), { label: 'Post', description: 'Il primo dell’elenco compare per primo: trascina in cima il post più recente.', itemLabel: (p: any) => p.fields.title.value || '—' }),

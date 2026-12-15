@@ -54,7 +54,7 @@ const avatar = pr.avatar || g.settings.general.icon;
           return (
             <li>
               <a href={url} {...ext(url)} class="group relative block aspect-[4/5] overflow-hidden bg-gray-100">
-                <Img src={x.image} alt="" widths={[240, 480, 720]} sizes="(min-width: 960px) 310px, 33vw" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <Img src={x.image} alt={x.imageAlt} widths={[240, 480, 720]} sizes="(min-width: 960px) 310px, 33vw" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                 <span class="sr-only">{x.title}</span>
                 <!-- al passaggio del mouse: titolo del post, come il velo di Instagram -->
                 <span class="absolute inset-0 hidden place-items-center bg-black/60 p-4 text-center font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:grid" aria-hidden="true">{x.title}</span>
@@ -71,7 +71,7 @@ const avatar = pr.avatar || g.settings.general.icon;
           return (
             <li>
               <article class="overflow-hidden rounded-2xl border border-gray-300 bg-white">
-                <a href={url} {...ext(url)} class="block"><Img src={x.image} alt="" widths={[480, 720, 1080]} sizes="(min-width: 640px) 600px, 100vw" class="block aspect-[4/5] w-full object-cover" /></a>
+                <a href={url} {...ext(url)} class="block"><Img src={x.image} alt={x.imageAlt} widths={[480, 720, 1080]} sizes="(min-width: 640px) 600px, 100vw" class="block aspect-[4/5] w-full object-cover" /></a>
                 <div class="p-4 md:p-5">
                   <h2 class="text-lg"><a href={url} {...ext(url)} class="text-black hover:underline">{x.title}</a></h2>
                   {x.caption && <p class="mt-2 text-sm whitespace-pre-line"><b class="font-bold text-black">{pr.handle}</b> {x.caption}</p>}

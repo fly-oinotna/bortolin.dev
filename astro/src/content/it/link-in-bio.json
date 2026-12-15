@@ -14,6 +14,7 @@
       {
         "title": "Caso studio: Insegna",
         "image": "/src/assets/images/link-in-bio/caso-studio-insegna.webp",
+        "imageAlt": "Copertina del caso studio Insegna su sfondo nero. Testo: \"Un sito che fa vedere cosa sa fare, prima ancora di spiegarlo.\" Sotto, la home di insegna.studio su computer e su smartphone. Logo bortolin.dev.",
         "caption": "Animazioni ovunque, un oggetto 3D da girare con un dito e Lighthouse 100 in tutte le categorie. Fatto con Astro e il mio CMS.",
         "link": {
           "discriminant": "/casi-studio/insegna/"
