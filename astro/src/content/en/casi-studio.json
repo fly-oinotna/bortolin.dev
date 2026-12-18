@@ -28,6 +28,10 @@
     "allLabel": "All",
     "filters": [
       {
+        "value": "ecommerce",
+        "label": "E-commerce"
+      },
+      {
         "value": "aziende",
         "label": "Companies"
       },
@@ -45,8 +49,9 @@
       }
     ],
     "items": [
-      "projsystem",
-      "european-forensic-institute"
+      "insegna",
+      "european-forensic-institute",
+      "projsystem"
     ],
     "tagsLabel": "Highlights",
     "nextTitle": "The next one could be yours",

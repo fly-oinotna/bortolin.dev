@@ -191,6 +191,29 @@ const singletons = {
     featured: fields.relationship({ label: 'Offerta', collection: 'offers', description: 'Scegli tra le Offerte (Sito → Offerte)' }),
   }),
 
+  // =========================================================== LINK IN BIO
+  // Pagina /link-in-bio/ (solo italiano): profilo in stile Instagram con i post pubblicati sui social.
+  // Ogni post porta alla pagina, all'articolo o al caso studio di cui parla.
+  linkInBio: singletonJson('Link in bio', 'link-in-bio', {
+    profile: group('Profilo', {
+      handle: req('Nome utente', 'Come su Instagram, es. bortolin.dev'),
+      avatar: image('link-in-bio', 'Immagine del profilo', { description: 'Quadrata. Se vuota si usa l’icona del sito.' }),
+      name: t('Nome'),
+      bio: ta('Bio'),
+      ...button('cta', 'Pulsante'),
+    }),
+    posts: group('Post', {
+      items: fields.array(fields.object({
+        title: title(null),
+        image: image('link-in-bio', 'Immagine', { required: true, description: 'La stessa del post, in formato 4:5 (es. 1080×1350).' }),
+        imageAlt: fields.text({ label: 'Immagine: testo alternativo', description: 'Le scritte dell’immagine e cosa si vede, come il testo alternativo del post su Instagram.', multiline: true, validation: { isRequired: true } }),
+        caption: ta('Didascalia'),
+        link: destination('Pagina, articolo o caso studio'),
+      }), { label: 'Post', description: 'Il primo dell’elenco compare per primo: trascina in cima il post più recente.', itemLabel: (p: any) => p.fields.title.value || '—' }),
+    }),
+    seo: group('SEO', s.seo('linkInBio'), SEO_LAYOUT),
+  }),
+
   // ============================================================ NAVIGAZIONE
   navigation: singletonJson('Menu', 'navigation', {
     main: group('Menu principale', {
@@ -489,7 +512,7 @@ export default config({
     // Le pagine a layout fisso (Home, Servizi…) sono nell'elenco Pagine, nel gruppo "Pagine a layout fisso" (admin/seo-badges.ts)
     navigation: {
       '': ['pages', 'en_pages', 'es_pages', 'de_pages', 'posts', 'en_posts', 'es_posts', 'de_posts', 'caseStudies', 'en_caseStudies', 'es_caseStudies', 'de_caseStudies'],
-      'Sito': ['navigation', 'en_navigation', 'es_navigation', 'de_navigation', 'offer', 'offers', 'en_offers', 'es_offers', 'de_offers', 'notFound', 'en_notFound', 'es_notFound', 'de_notFound'],
+      'Sito': ['navigation', 'en_navigation', 'es_navigation', 'de_navigation', 'linkInBio', 'offer', 'offers', 'en_offers', 'es_offers', 'de_offers', 'notFound', 'en_notFound', 'es_notFound', 'de_notFound'],
       'SEO e strumenti': ['cookies', 'en_cookies', 'es_cookies', 'de_cookies', 'google', 'redirects', 'reviews', 'schemaMarkup', 'en_schemaMarkup', 'es_schemaMarkup', 'de_schemaMarkup'],
       'Configurazione': ['settings', 'en_settings', 'es_settings', 'de_settings'],
     },

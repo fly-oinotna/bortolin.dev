@@ -10,7 +10,7 @@
   "seo": {
     "title": "Desarrollo de tiendas online todo incluido | bortolin.dev",
     "description": "Tiendas online sin plugins ni sobrecostes: panel sencillo, Lighthouse 100, pagos, envíos y devoluciones incluidos. El ejemplo de un taller de Zaragoza.",
-    "ogImage": "",
+    "ogImage": "/src/assets/images/social/og-blog-desarrollo-tiendas-online-todo-incluido.png",
     "robots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
     "sitemapExclude": false,
     "aboutPage": false,

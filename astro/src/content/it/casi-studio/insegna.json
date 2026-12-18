@@ -1,0 +1,173 @@
+{
+  "title": "Insegna",
+  "card": {
+    "domain": "insegna.studio",
+    "siteUrl": "https://insegna.studio/",
+    "sectors": [
+      "ecommerce",
+      "servizi"
+    ],
+    "tags": [
+      "E-commerce e servizi",
+      "Animazioni e 3D",
+      "Astro + CMS"
+    ],
+    "summary": "Realizzazione di negozi online per le botteghe di Treviso e provincia: shop su misura, foto dei prodotti, scansione 3D e formazione in negozio.",
+    "features": [
+      "Un’animazione su misura in ogni sezione, dal negozio illustrato allo shop che cambia stile",
+      "Un oggetto 3D vero da girare con il mouse o con un dito",
+      "Lighthouse 100 in tutte e quattro le categorie, da smartphone e da computer"
+    ],
+    "dark": false,
+    "desktopImage": "/src/assets/images/casi-studio/insegna-desktop.webp",
+    "desktopAlt": "Home page del sito insegna.studio, realizzazione e-commerce a Treviso",
+    "mobileImage": "/src/assets/images/casi-studio/insegna-mobile.webp",
+    "mobileAlt": "Sito insegna.studio su smartphone",
+    "longImage": "/src/assets/images/casi-studio/insegna-pagina-intera.webp",
+    "longAlt": "Home page completa del sito insegna.studio"
+  },
+  "hero": {
+    "eyebrow": "Caso studio",
+    "intro": "Un sito che mostra cosa sa fare prima ancora di spiegarlo: animazioni in ogni sezione, un oggetto 3D da girare con un dito e prestazioni da 100 su 100.",
+    "tags": [
+      "E-commerce e servizi",
+      "Animazioni e 3D",
+      "Astro + CMS"
+    ],
+    "ctaLabel": "Voglio un progetto simile",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    },
+    "details": [
+      {
+        "label": "Progetto",
+        "value": "insegna.studio"
+      },
+      {
+        "label": "Settore",
+        "value": "Realizzazione e-commerce per negozi"
+      },
+      {
+        "label": "Zona",
+        "value": "Treviso e provincia"
+      },
+      {
+        "label": "Tipo di progetto",
+        "value": "Sito di servizi, con animazioni e 3D"
+      },
+      {
+        "label": "Tecnologia",
+        "value": "Astro + il mio CMS"
+      }
+    ]
+  },
+  "client": {
+    "eyebrow": "Il progetto",
+    "title": "Cos’è Insegna",
+    "text": "Insegna porta online i negozi indipendenti di Treviso e provincia: shop su misura, foto e schede dei prodotti, scansione 3D e formazione per chi lo gestirà ogni giorno. Il sito doveva raccontare tutto questo ai negozianti, in modo semplice e con un pizzico di meraviglia.\n",
+    "challengeLabel": "La sfida",
+    "challengeText": "Chi ha un negozio non compra un sito: compra la certezza che il suo negozio, online, resti se stesso. Il sito doveva farlo capire in pochi secondi, senza diventare lento o pesante.",
+    "challengePoints": [
+      "Quattro servizi diversi da distinguere al primo sguardo",
+      "Far vedere il risultato invece di descriverlo",
+      "Animazioni ricche, ma Lighthouse 100 su ogni pagina"
+    ]
+  },
+  "solution": {
+    "eyebrow": "La soluzione",
+    "title": "Cosa ho realizzato",
+    "text": "Ogni animazione ha un compito: far capire un servizio in un colpo d’occhio. Tutto è disegnato da zero, senza temi e senza plugin.\n",
+    "items": [
+      {
+        "icon": "sparkles",
+        "title": "Animazioni che spiegano",
+        "text": "Il negozio illustrato si anima con ordini e spedizioni, la città nel titolo cambia, una maniglia da trascinare mostra il prima e dopo tra vetrina e shop online."
+      },
+      {
+        "icon": "layers",
+        "title": "Un negozio, tre stili",
+        "text": "Con un tocco lo stesso shop di prova cambia volto: ceramiche, pelletteria, calzature. Si capisce subito perché un tema già pronto non basta."
+      },
+      {
+        "icon": "image",
+        "title": "Un oggetto 3D da girare",
+        "text": "La scansione 3D dei prodotti si presenta da sola: un oggetto vero da ruotare con il mouse o con un dito, anche da smartphone."
+      },
+      {
+        "icon": "bolt",
+        "title": "Veloce come un sito vuoto",
+        "text": "Pagine leggere e animazioni in CSS: 100 su 100 in prestazioni, accessibilità, best practice e SEO, con dati strutturati e immagini social su ogni pagina."
+      }
+    ]
+  },
+  "showcase": {
+    "eyebrow": "Il sito",
+    "title": "Il risultato, su ogni schermo",
+    "text": "Passa con il mouse sulla pagina per scorrerla.\n",
+    "scrollLabel": "Anteprima della home page di insegna.studio, scorrevole",
+    "mobileCaption": "Versione smartphone"
+  },
+  "results": {
+    "eyebrow": "Il confronto",
+    "title": "Tema già pronto o sito su misura",
+    "beforeLabel": "Un sito fatto con un tema",
+    "before": [
+      "Lo stesso aspetto di mille altri siti",
+      "Animazioni generiche, o nessuna",
+      "Plugin che rallentano ogni pagina",
+      "Il servizio si spiega solo a parole"
+    ],
+    "afterLabel": "insegna.studio",
+    "after": [
+      "Un’identità disegnata da zero, colore per colore",
+      "Ogni sezione con la sua animazione, pensata per spiegare",
+      "Lighthouse 100 in tutte le categorie, senza plugin",
+      "Il servizio si vede e si prova: si trascina, si tocca, si gira"
+    ],
+    "kpis": [
+      {
+        "label": "Lighthouse",
+        "value": "100",
+        "note": "In tutte e 4 le categorie, da smartphone e da computer"
+      },
+      {
+        "label": "Plugin esterni",
+        "value": "0",
+        "note": "Ogni funzione è scritta su misura"
+      },
+      {
+        "label": "Cookie prima del consenso",
+        "value": "0",
+        "note": "Le statistiche partono solo dopo il sì del visitatore"
+      }
+    ]
+  },
+  "cta": {
+    "title": "Il prossimo caso studio può essere il tuo",
+    "text": "Raccontami la tua attività nella call gratuita di 25 minuti: ti dico come lo farei, in quanto tempo e a quale prezzo fisso.",
+    "ctaLabel": "Prenota la call gratuita",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    }
+  },
+  "contact": {
+    "title": "Vuoi un sito come questo?",
+    "formTitle": "Richiedi un preventivo gratuito",
+    "topics": [
+      "nuovo-sito"
+    ]
+  },
+  "seo": {
+    "title": "Insegna: sito con animazioni e Lighthouse 100 | bortolin.dev",
+    "description": "Caso studio insegna.studio: realizzazione e-commerce a Treviso raccontata con animazioni su misura, un oggetto 3D interattivo e Lighthouse 100. Fatto con Astro.",
+    "robots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+    "sitemapExclude": false,
+    "aboutPage": false,
+    "contactPage": false,
+    "product": false,
+    "customMarkup": false,
+    "ogImage": "/src/assets/images/social/og-caso-insegna.png",
+    "markdown": null,
+    "customMarkupCode": ""
+  }
+}

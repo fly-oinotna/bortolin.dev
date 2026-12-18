@@ -169,8 +169,9 @@
     "title": "A few websites I’ve built",
     "text": "Different industries, same approach: understand who’ll use the website, then build it around them.\n",
     "items": [
-      "projsystem",
-      "european-forensic-institute"
+      "insegna",
+      "european-forensic-institute",
+      "projsystem"
     ]
   },
   "steps": {

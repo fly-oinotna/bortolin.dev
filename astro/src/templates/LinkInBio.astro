@@ -1,0 +1,120 @@
+---
+// TEMPLATE "LINK IN BIO" (/link-in-bio/, solo italiano): profilo in stile Instagram con i post pubblicati sui social.
+// Keystatic → Sito → Link in bio. Chi arriva dal link nella bio riconosce l'immagine del post e apre la pagina giusta.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/ui/Icon.astro';
+import Img from '../components/ui/Img.astro';
+import Contact from '../components/sections/Contact.astro';
+import { read, readGlobals } from '../lib/content';
+import { href, ext } from '../lib/links';
+
+const g = await readGlobals('it');
+const p = await read('linkInBio');
+const pr = p.profile;
+const posts = p.posts.items.filter((x) => x.image);
+const avatar = pr.avatar || g.settings.general.icon;
+---
+<Base g={g} seo={p.seo}>
+  <section class="pt-8 pb-16 md:pt-14 md:pb-24">
+    <div class="container max-w-[935px]">
+
+      <!-- ===== profilo -->
+      <header class="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-4 md:gap-x-20">
+        <span class="bd-lib-ring row-span-1 block rounded-full p-[3px] md:row-span-2">
+          <span class="block rounded-full bg-white p-[3px]">
+            <Img src={avatar} alt="" widths={[160, 320]} sizes="(min-width: 768px) 150px, 86px" loading="eager" class="block h-20 w-20 rounded-full object-cover md:h-36 md:w-36" />
+          </span>
+        </span>
+        <div>
+          <h1 class="text-xl font-semibold md:text-2xl">{pr.handle}</h1>
+          <p class="mt-2 text-sm md:text-base"><b class="font-bold text-black">{posts.length}</b> post</p>
+        </div>
+        <div class="col-span-2 md:col-span-1 md:col-start-2">
+          {pr.name && <p class="font-bold text-black">{pr.name}</p>}
+          {pr.bio && <p class="mt-1 whitespace-pre-line">{pr.bio}</p>}
+          <div class="mt-4 flex flex-wrap gap-2">
+            {pr.ctaLabel && <a href={href(pr.ctaLink)} class="btn-primary">{pr.ctaLabel} <Icon name="arrow" size={20} /></a>}
+            <a href="/" class="btn border-gray-300 bg-white text-black hover:border-black">bortolin.dev</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== schede: griglia / elenco (come le icone del profilo Instagram) -->
+      <div class="mt-10 flex justify-center gap-12 border-t border-gray-300" role="tablist" aria-label="Vista dei post">
+        <button type="button" role="tab" id="bd-lib-tab-grid" aria-controls="bd-lib-grid" aria-selected="true" class="bd-lib-tab" data-bd-lib-tab="grid"><Icon name="grid" size={16} /> Griglia</button>
+        <button type="button" role="tab" id="bd-lib-tab-list" aria-controls="bd-lib-list" aria-selected="false" tabindex="-1" class="bd-lib-tab" data-bd-lib-tab="list"><Icon name="card-text" size={16} /> Elenco</button>
+      </div>
+
+      {posts.length === 0 && <p class="mt-10 text-center">Ancora nessun post.</p>}
+
+      <!-- griglia: tocca l'immagine vista sui social -->
+      <div id="bd-lib-grid" role="tabpanel" aria-labelledby="bd-lib-tab-grid"><ul class="grid grid-cols-3 gap-1">
+        {posts.map((x) => {
+          const url = href(x.link);
+          return (
+            <li>
+              <a href={url} {...ext(url)} class="group relative block aspect-[4/5] overflow-hidden bg-gray-100">
+                <Img src={x.image} alt={x.imageAlt} widths={[240, 480, 720]} sizes="(min-width: 960px) 310px, 33vw" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <span class="sr-only">{x.title}</span>
+                <!-- al passaggio del mouse: titolo del post, come il velo di Instagram -->
+                <span class="absolute inset-0 hidden place-items-center bg-black/60 p-4 text-center font-bold text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 md:grid" aria-hidden="true">{x.title}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul></div>
+
+      <!-- elenco: immagine, didascalia e link, come il feed -->
+      <div id="bd-lib-list" role="tabpanel" aria-labelledby="bd-lib-tab-list" hidden><ol class="mx-auto max-w-[600px] space-y-10">
+        {posts.map((x) => {
+          const url = href(x.link);
+          return (
+            <li>
+              <article class="overflow-hidden rounded-2xl border border-gray-300 bg-white">
+                <a href={url} {...ext(url)} class="block"><Img src={x.image} alt={x.imageAlt} widths={[480, 720, 1080]} sizes="(min-width: 640px) 600px, 100vw" class="block aspect-[4/5] w-full object-cover" /></a>
+                <div class="p-4 md:p-5">
+                  <h2 class="text-lg"><a href={url} {...ext(url)} class="text-black hover:underline">{x.title}</a></h2>
+                  {x.caption && <p class="mt-2 text-sm whitespace-pre-line"><b class="font-bold text-black">{pr.handle}</b> {x.caption}</p>}
+                  <a href={url} {...ext(url)} class="mt-4 inline-flex items-center gap-1 font-semibold text-black underline underline-offset-4 hover:no-underline">Leggi tutto <Icon name="arrow" size={18} /></a>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ol></div>
+    </div>
+  </section>
+
+  <Contact g={g} />
+</Base>
+
+<style>
+  .bd-lib-ring { background: conic-gradient(from 210deg, var(--color-bd-green), #111 40%, var(--color-bd-green) 75%, #111); }
+  .bd-lib-tab {
+    display: inline-flex; align-items: center; gap: .4rem; margin-top: -1px; padding: 1rem 0;
+    border-top: 1px solid transparent; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--color-gray-600);
+  }
+  .bd-lib-tab[aria-selected='true'] { border-color: #000; color: #000; background: none; }
+  .bd-lib-tab:focus-visible { outline: 2px solid #000; outline-offset: 2px; }
+</style>
+
+<script>
+  // Schede Griglia / Elenco (tastiera: frecce sinistra/destra)
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-bd-lib-tab]')];
+  const show = (tab: HTMLButtonElement) => {
+    for (const t of tabs) {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+    }
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      show(next); next.focus();
+    });
+  });
+</script>

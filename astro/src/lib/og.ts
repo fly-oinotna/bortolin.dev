@@ -13,6 +13,10 @@ let fonts: { name: string; data: Buffer; weight: 500 | 600 | 700 | 800; style: '
 const loadFonts = () => (fonts ??= ([500, 600, 700, 800] as const).map((weight) => ({ name: 'Jakarta', data: fontFile(weight), weight, style: 'normal' as const })));
 
 const GREEN = '#99EA48';
+/** logo per le immagini social: src/assets/og/logo-white.png (alto 164 px, disegnato a 82) */
+let logoData: string | undefined;
+const logoUri = () => (logoData ??= `data:image/png;base64,${readFileSync('src/assets/og/logo-white.png').toString('base64')}`);
+const LOGO_W = 212;
 type Node = { type: string; props: Record<string, unknown> };
 /** elemento per satori (ogni div con più figli usa display:flex) */
 const h = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): Node => ({ type, props: { style, children, ...extra } });
@@ -45,10 +49,8 @@ const titleSize = (t: string, narrow: boolean) => {
 
 export async function renderOg(d: OgData): Promise<Buffer> {
   const narrow = !!(d.photo || d.screenshot);
-  const logo = h('div', { display: 'flex', alignItems: 'center', fontSize: 44, fontWeight: 800, letterSpacing: -1 }, [
-    'bortolin',
-    h('div', { display: 'flex', alignItems: 'center', justifyContent: 'center', marginLeft: 4, height: 82, padding: '0 16px', borderRadius: 999, background: GREEN, color: '#000', fontSize: 34 }, '.dev'),
-  ]);
+  // il logo vero (versione con "bortolin" in bianco per lo sfondo nero), mai ricostruito con il testo
+  const logo = h('img', { width: LOGO_W, height: 82 }, undefined, { src: logoUri(), width: LOGO_W, height: 82 });
   const eyebrow = h('div', { display: 'flex', background: GREEN, color: '#000', fontSize: 22, fontWeight: 700, padding: '8px 20px', borderRadius: 999, textTransform: 'uppercase', letterSpacing: 0.5 }, d.eyebrow);
   const title = h('div', { display: 'flex', marginTop: 22, fontSize: titleSize(d.title, narrow), lineHeight: 1.1, fontWeight: 800, letterSpacing: -1.5, color: '#fff' }, d.title);
   const chips = (d.chips ?? []).slice(0, narrow ? 2 : 4).map((c, i) =>

@@ -28,6 +28,10 @@
     "allLabel": "Tutti",
     "filters": [
       {
+        "value": "ecommerce",
+        "label": "E-commerce"
+      },
+      {
         "value": "aziende",
         "label": "Aziende"
       },
@@ -45,8 +49,9 @@
       }
     ],
     "items": [
-      "projsystem",
-      "european-forensic-institute"
+      "insegna",
+      "european-forensic-institute",
+      "projsystem"
     ],
     "tagsLabel": "Caratteristiche",
     "nextTitle": "Il prossimo potrebbe essere il tuo",

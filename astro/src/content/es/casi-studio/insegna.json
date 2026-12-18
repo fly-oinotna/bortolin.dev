@@ -1,0 +1,172 @@
+{
+  "title": "Insegna",
+  "card": {
+    "domain": "insegna.studio",
+    "sectors": [
+      "ecommerce",
+      "servizi"
+    ],
+    "tags": [
+      "Servicios e-commerce",
+      "Animaciones y 3D",
+      "Astro + CMS"
+    ],
+    "summary": "Tiendas online para comercios independientes de Treviso (Italia): tiendas a medida, fotos de producto, escaneado 3D y formación en el propio comercio.",
+    "features": [
+      "Una animación a medida en cada sección, del escaparate ilustrado a la tienda que cambia de estilo",
+      "Un objeto 3D de verdad que giras con el ratón o con un dedo",
+      "Lighthouse 100 en las cuatro categorías, en móvil y ordenador"
+    ],
+    "dark": false,
+    "desktopImage": "@it",
+    "desktopAlt": "Página de inicio de insegna.studio, desarrollo e-commerce en Treviso",
+    "mobileImage": "@it",
+    "mobileAlt": "insegna.studio en el móvil",
+    "longImage": "@it",
+    "longAlt": "Página de inicio completa de insegna.studio"
+  },
+  "hero": {
+    "eyebrow": "Caso de éxito",
+    "intro": "Una web que enseña lo que sabe hacer antes de explicarlo: animaciones en cada sección, un objeto 3D que giras con un dedo y un rendimiento de 100 sobre 100.",
+    "tags": [
+      "Servicios e-commerce",
+      "Animaciones y 3D",
+      "Astro + CMS"
+    ],
+    "ctaLabel": "Quiero un proyecto parecido",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    },
+    "details": [
+      {
+        "label": "Proyecto",
+        "value": "insegna.studio"
+      },
+      {
+        "label": "Sector",
+        "value": "Tiendas online para comercios"
+      },
+      {
+        "label": "Zona",
+        "value": "Treviso, Italia"
+      },
+      {
+        "label": "Tipo de proyecto",
+        "value": "Web de servicios con animaciones y 3D"
+      },
+      {
+        "label": "Tecnología",
+        "value": "Astro + mi propio CMS"
+      }
+    ]
+  },
+  "client": {
+    "eyebrow": "El proyecto",
+    "title": "Qué hace Insegna",
+    "text": "Insegna lleva a internet los comercios independientes de Treviso y alrededores: tiendas a medida, fotos y fichas de producto, escaneado 3D y formación para quien la gestionará cada día. La web tenía que contárselo a los comerciantes de forma sencilla y con un toque de magia.\n",
+    "challengeLabel": "El reto",
+    "challengeText": "Quien tiene una tienda no compra una web: compra la seguridad de que su tienda, en internet, seguirá siendo ella misma. La web tenía que transmitirlo en segundos, sin volverse lenta ni pesada.",
+    "challengePoints": [
+      "Cuatro servicios distintos que se diferencien a primera vista",
+      "Enseñar el resultado en lugar de describirlo",
+      "Animaciones ricas y aun así Lighthouse 100 en cada página"
+    ]
+  },
+  "solution": {
+    "eyebrow": "La solución",
+    "title": "Qué he hecho",
+    "text": "Cada animación tiene una misión: que un servicio se entienda de un vistazo. Todo está diseñado desde cero, sin plantillas ni plugins.\n",
+    "items": [
+      {
+        "icon": "sparkles",
+        "title": "Animaciones que explican",
+        "text": "La tienda ilustrada cobra vida con pedidos y envíos, la ciudad del titular va cambiando y un tirador que arrastras compara el escaparate con la tienda online."
+      },
+      {
+        "icon": "layers",
+        "title": "Una tienda, tres estilos",
+        "text": "Con un toque, la misma tienda de prueba cambia de cara: cerámica, marroquinería, calzado. Se entiende al momento por qué una plantilla no basta."
+      },
+      {
+        "icon": "image",
+        "title": "Un objeto 3D para girar",
+        "text": "El escaneado 3D de productos se presenta solo: un objeto real que giras con el ratón o con un dedo, también en el móvil."
+      },
+      {
+        "icon": "bolt",
+        "title": "Rápida como una página vacía",
+        "text": "Páginas ligeras y animaciones en CSS: 100 sobre 100 en rendimiento, accesibilidad, buenas prácticas y SEO, con datos estructurados e imágenes para redes en cada página."
+      }
+    ]
+  },
+  "showcase": {
+    "eyebrow": "La web",
+    "title": "El resultado, en cualquier pantalla",
+    "text": "Pasa el ratón por la página para desplazarla.\n",
+    "scrollLabel": "Vista previa desplazable de la página de inicio de insegna.studio",
+    "mobileCaption": "Versión móvil"
+  },
+  "results": {
+    "eyebrow": "La comparación",
+    "title": "Plantilla o web a medida",
+    "beforeLabel": "Una web hecha con plantilla",
+    "before": [
+      "El mismo aspecto que otras mil webs",
+      "Animaciones genéricas, o ninguna",
+      "Plugins que ralentizan cada página",
+      "El servicio solo se explica con palabras"
+    ],
+    "afterLabel": "insegna.studio",
+    "after": [
+      "Una identidad diseñada desde cero, color a color",
+      "Cada sección con su propia animación, pensada para explicar",
+      "Lighthouse 100 en todas las categorías, sin plugins",
+      "El servicio se ve y se prueba: se arrastra, se toca, se gira"
+    ],
+    "kpis": [
+      {
+        "label": "Lighthouse",
+        "value": "100",
+        "note": "En las 4 categorías, en móvil y ordenador"
+      },
+      {
+        "label": "Plugins externos",
+        "value": "0",
+        "note": "Cada función está hecha a medida"
+      },
+      {
+        "label": "Cookies antes del consentimiento",
+        "value": "0",
+        "note": "Las estadísticas arrancan solo cuando el visitante acepta"
+      }
+    ]
+  },
+  "cta": {
+    "title": "El próximo caso de éxito puede ser el tuyo",
+    "text": "Cuéntame tu negocio en la llamada gratuita de 25 minutos: te diré cómo lo haría, cuánto tardaría y con qué precio cerrado.",
+    "ctaLabel": "Reserva tu llamada gratis",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    }
+  },
+  "contact": {
+    "title": "¿Quieres una web así?",
+    "formTitle": "Pide tu presupuesto gratis",
+    "topics": [
+      "nuovo-sito"
+    ]
+  },
+  "seo": {
+    "title": "Insegna: web con animaciones y Lighthouse 100 | bortolin.dev",
+    "description": "Caso de éxito insegna.studio: tiendas online en Treviso (Italia) contadas con animaciones a medida, un objeto 3D interactivo y Lighthouse 100. Hecha con Astro.",
+    "robots": "max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+    "sitemapExclude": false,
+    "aboutPage": false,
+    "contactPage": false,
+    "product": false,
+    "customMarkup": false,
+    "ogImage": "",
+    "customMarkupCode": ""
+  },
+  "original": "insegna"
+}

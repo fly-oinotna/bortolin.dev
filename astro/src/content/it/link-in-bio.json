@@ -1,0 +1,38 @@
+{
+  "profile": {
+    "handle": "bortolin.dev",
+    "avatar": null,
+    "name": "Antonio Bortolin · Web developer",
+    "bio": "Siti web e shop online veloci, belli e facili da gestire.\nLighthouse 100 e prezzo fisso, da Treviso.\n👇 I post e i casi studio, tutti qui",
+    "ctaLabel": "Prenota la call gratuita",
+    "ctaLink": {
+      "discriminant": "#contatti"
+    }
+  },
+  "posts": {
+    "items": [
+      {
+        "title": "Caso studio: Insegna",
+        "image": "/src/assets/images/link-in-bio/caso-studio-insegna.webp",
+        "imageAlt": "Copertina del caso studio Insegna su sfondo nero. Testo: \"Un sito che fa vedere cosa sa fare, prima ancora di spiegarlo.\" Sotto, la home di insegna.studio su computer e su smartphone. Logo bortolin.dev.",
+        "caption": "Animazioni ovunque, un oggetto 3D da girare con un dito e Lighthouse 100 in tutte le categorie. Fatto con Astro e il mio CMS.",
+        "link": {
+          "discriminant": "/casi-studio/insegna/"
+        }
+      }
+    ]
+  },
+  "seo": {
+    "title": "Link in bio: post e casi studio | bortolin.dev",
+    "description": "Tutti i post di bortolin.dev in un posto solo: tocca l’immagine che hai visto sui social e leggi la pagina, l’articolo o il caso studio completo.",
+    "ogImage": null,
+    "robots": "noindex",
+    "sitemapExclude": true,
+    "markdown": null,
+    "aboutPage": false,
+    "contactPage": false,
+    "product": false,
+    "customMarkup": false,
+    "customMarkupCode": ""
+  }
+}
